@@ -356,8 +356,8 @@ details.acc{border:none;border-radius:var(--r-sm);box-shadow:var(--sh)}
 
 <section class="panel" id="p-att">
   <div class="ctx" id="attInfo" style="border-top:1px solid var(--border);border-radius:10px"></div>
-  <div class="toolbar"><label for="attEnt" class="hint" style="font-weight:700;color:var(--brand)">Entité analysée</label><select id="attEnt"></select><label for="attSer" class="hint" style="font-weight:700;color:var(--brand);margin-left:12px">Version affichée par service</label><select id="attSer"><option value="A">Atterrissage 2026</option><option value="B">Budget initial 2026</option><option value="C">Réel 2025</option></select><span class="hint" id="attHint"></span><button class="btn" id="simBtn" type="button" style="margin-left:auto" title="Simuler l'effet de décisions sur le résultat 2026 d'une agence et de ses services autonomie">Simulation</button></div>
-  <div class="card detail" id="attSim" style="display:none;margin-bottom:16px"><div class="hrow"><h3>Simulateur — effet d'une décision sur l'année 2026</h3><div class="toolbar" style="margin:0"><label for="simAg" class="hint" style="font-weight:700;color:var(--brand)">Agence</label><select id="simAg"></select><button class="btn" id="simReset" type="button">Revenir aux chiffres actuels</button><button class="btn" id="simClose" type="button">Fermer</button></div></div>
+  <div class="toolbar"><label for="attSer" class="hint" style="font-weight:700;color:var(--brand);margin-left:12px">Version affichée par service</label><select id="attSer"><option value="A">Atterrissage 2026</option><option value="B">Budget initial 2026</option><option value="C">Réel 2025</option></select><span class="hint" id="attHint"></span><button class="btn" id="simBtn" type="button" style="margin-left:auto" title="Simuler l'effet de décisions sur le résultat 2026 d'une agence et de ses services autonomie">Simulation</button></div>
+  <div class="card detail" id="attSim" style="display:none;margin-bottom:16px"><div class="hrow"><h3>Simulateur — effet d'une décision sur l'année 2026</h3><div class="toolbar" style="margin:0"><span class="hint" style="font-weight:700;color:var(--brand)">Entités analysées</span><div class="ms" id="simAg"></div><button class="btn" id="simReset" type="button">Revenir aux chiffres actuels</button><button class="btn" id="simClose" type="button">Fermer</button></div></div>
     <div class="note" id="simN"></div><div id="simLev"></div><div class="kpis" id="simK"></div>
     <div class="tbl-wrap" id="simOut" style="max-height:none;margin-bottom:12px"></div><div class="tbl-wrap" id="simEff" style="max-height:none;max-width:760px"></div>
     <details class="acc"><summary>Hypothèses de calcul</summary><div class="note" style="font-size:12.5px;line-height:1.6">
@@ -518,7 +518,7 @@ details.acc{border:none;border-radius:var(--r-sm);box-shadow:var(--sh)}
     <p><b>Synthèse</b> — indicateurs clés de la sélection avec l'évolution sur N-1 (heures vendues, chiffre d'affaires, heures payées, taux de productivité, brut, masse salariale chargée, taux horaire, modulation, heures excédentaires et perdues) ; tableau comparatif N / N-1 / N-2 et objectif 2026 ; courbes mois par mois des heures vendues et du CA par année ; prix de vente horaire comparé au coût horaire ; taux de productivité (heures vendues ÷ heures payées) ; masse salariale en % du CA ; modulation rapportée à l'activité ; détail mensuel.</p>
     <p><b>Objectifs 2026</b> — réalisé comparé aux objectifs de HRS BUDGET 2026 (activité, prix moyen, taux horaire, modulation, temps de trajet) sur les mois écoulés : graphiques, tableau par agence et suivi mensuel. Les objectifs étant fixés par agence, un filtre service ou secteur ne s'applique qu'au réalisé.</p>
     <p><b>Analyse</b> — choisissez une agence dans le filtre : points forts et points de vigilance comparés aux autres agences, et repères du secteur de l'aide à domicile (à vérifier dans leur version en vigueur).</p>
-    <p><b>Atterrissage</b> — projection annuelle 2026 (BALANCE BUDGET 2026) comparée au budget initial et au réel 2025. Menu « Entité analysée » (total, entité ou service autonomie) et menu « Version affichée par service » (visible seulement pour une agence découpée en services autonomie : atterrissage 2026, budget initial ou réel 2025). Pour une agence découpée en services autonomie, le compte de résultat et les soldes intermédiaires de gestion s'affichent par service (Aide, Soin et Sous-total pour un service aide et soin, Total général, puis Total aide et Total soin quand l'agence a une partie soin). Le bouton « En montant (€) / Par heure vendue (€/h) », en tête du compte de résultat et des soldes, change l'unité d'affichage (en €/h, les colonnes qui comprennent du soin, sans heures vendues, affichent « – » ; le total de l'agence se lit dans « Total aide »). Volets repliables : écarts au budget et à N-1, montants par heure vendue, clés de ventilation. Le comparatif des entités est en bas de page. Bouton <b>« Simulation »</b> : pour une agence et ses services autonomie (et les SSIAD rattachés), modifiez l'activité, le taux horaire brut AAD, la modulation positive et négative, les ETP administratifs, et pour les SSIAD la dotation globale, la sous-traitance et les ETP soin ; le résultat 2026 en année pleine est recalculé aussitôt, avec l'effet de chaque levier (hypothèses détaillées dans le simulateur, rien n'est enregistré).</p>
+    <p><b>Atterrissage</b> — projection annuelle 2026 (BALANCE BUDGET 2026) comparée au budget initial et au réel 2025. L'entité analysée suit le filtre général : aucune agence cochée = total ; une agence = son entité ; plusieurs agences = cumul des entités cochées ; un service autonomie coché = sa ventilation (un clic sur une ligne du comparatif des entités l'affiche jusqu'au prochain changement de filtre). Menu « Version affichée par service » (visible seulement pour une agence découpée en services autonomie : atterrissage 2026, budget initial ou réel 2025). Pour une agence découpée en services autonomie, le compte de résultat et les soldes intermédiaires de gestion s'affichent par service (Aide, Soin et Sous-total pour un service aide et soin, Total général, puis Total aide et Total soin quand l'agence a une partie soin). Le bouton « En montant (€) / Par heure vendue (€/h) », en tête du compte de résultat et des soldes, change l'unité d'affichage (en €/h, les colonnes qui comprennent du soin, sans heures vendues, affichent « – » ; le total de l'agence se lit dans « Total aide »). Volets repliables : écarts au budget et à N-1, montants par heure vendue, clés de ventilation. Le comparatif des entités est en bas de page. Bouton <b>« Simulation »</b> : filtre « Entités analysées » propre au simulateur (une ou plusieurs agences, avec leurs services autonomie et SSIAD rattachés ; par défaut les agences cochées dans le filtre général), modifiez l'activité, le taux horaire brut AAD, la modulation positive et négative, les ETP administratifs, et pour les SSIAD la dotation globale, la sous-traitance et les ETP soin ; le résultat 2026 en année pleine est recalculé aussitôt, avec l'effet de chaque levier (hypothèses détaillées dans le simulateur, rien n'est enregistré).</p>
     <p><b>SSIAD</b> — résultat, main-d'œuvre, dotation, taux d'occupation et coût par place pour chaque SSIAD (onglet « SSIAD » de BALANCE BUDGET 2026) ; lien vers le suivi des places actives sur SharePoint.</p>
     <p><b>Agences & secteurs</b> — classement des agences par masse salariale / CA et par taux de productivité ; <b>comparatif des services autonomie</b> ; comparatif des agences avec tous les ratios (cliquer sur une agence affiche ses secteurs).</p>
     <p><b>Chiffre d'affaires</b> — CA et prix moyen par heure par type de caisse ; détail par caisse et par secteur.</p>
@@ -917,6 +917,15 @@ function rSyn(){
   if(ref){ h+=kpi('Modulation + cumulée',fH(ref.cp),`<b>${fP(dv(ref.cp,hvRef))}</b> des h vendues cumulées à fin ${ymL(refYm)} · ≈ ${fK(ref.cp*coutH)} au coût horaire chargé`,null,false,'',OB.mp);
            h+=kpi('Modulation − cumulée',fH(ref.cn),`<b>${fP(dv(-ref.cn,hvRef))}</b> des h vendues cumulées à fin ${ymL(refYm)} · ≈ ${fK(-ref.cn*dv(T.ca,T.hv))} au prix de vente moyen`,null,false,'',OB.mn); }
   if((!S.years.size||S.years.has(2026))&&!S.secs.size&&!S.sas.size&&budOK()){ const O=objData(), Z=objAgg(O,budAgs(),true); if(Z.ob>0) h=kpi('Objectif activité 2026 à date',fP(dv(Z.hv,Z.ob)),`Réalisé ${fH(Z.hv)} / objectif ${fH(Z.ob)} · ${fP(dv(Z.hv,Z.obAll))} de l'objectif annuel`)+h; }
+  { // résultat prévisionnel (atterrissage) — vignette en premier (05/12/2026)
+    const kpiRes=(()=>{ if(typeof ATT==='undefined'||!ATT) return ''; const iR=attLine('RESULTAT'), iP=attLine('TOTAL DES PRODUITS');
+      const ags=[...S.ags].filter(a=>attEntIdx(AG[a])>=0), es=S.ags.size?ags.map(a=>ATT.ents[attEntIdx(AG[a])]):ATT.ents;
+      if(S.ags.size&&!es.length) return '';
+      const sum=(k,i)=>{ let t=0,any=false; es.forEach(e=>{ if(e[k]&&e[k][i]!=null){t+=e[k][i];any=true;} }); return any?t:NaN; };
+      const rA=sum('A',iR), rB=sum('B',iR), rC=sum('C',iR), pA=sum('A',iP), eb=es.filter(e=>e.B&&e.B[iR]!=null), rAb=eb.reduce((t,e)=>t+(e.A&&e.A[iR]||0),0), d=rAb-rB, part=eb.length<es.length;
+      const lab=S.ags.size?(es.length===1?es[0].n:es.length+' entités'):'toutes entités, siège compris';
+      return `<div class="kpi"><div class="l">Résultat prévisionnel 2026 (atterrissage)</div><div class="v ${rA<0?'neg':'pos'}">${fK(rA)}</div><div class="r">${esc(lab)} · <b>${fP(dv(rA,pA))}</b> des produits · budget initial ${isFinite(rB)?fK(rB):'–'} · réel 2025 ${isFinite(rC)?fK(rC):'–'}${S.secs.size||S.sas.size?' · <i>niveau agence (filtres secteur / service non appliqués)</i>':''}</div>${isFinite(rB)?`<div class="d ${d>=0?'up':'down'}">${d>=0?'▲ +':'▼ '}${fK(d)} vs budget${part?' (entités budgétées, hors Vitry)':''}</div>`:''}</div>`; })();
+    h=kpiRes+h; }
   document.getElementById('synK').innerHTML=h; rCmp();
   // YoY curves
   const yrs=S.years.size?[...S.years].sort():YEARS, months=S.months.size?[...S.months].sort((a,b)=>a-b):[1,2,3,4,5,6,7,8,9,10,11,12], col=SER();
@@ -1417,7 +1426,9 @@ function attAgg(ents,k){ // somme (montants, heures) ou moyenne pondérée par l
     out[i]=!any?null:L[1]==='add'?s:(w?s/w:null); });
   return out;
 }
+function attMultiIdx(){ return [...new Set([...S.ags].map(a=>attEntIdx(AG[a])).filter(i=>i>=0))]; }
 function attData(){ // entité sélectionnée ou total
+  if(attSel===-2){ const ix=attMultiIdx(); if(ix.length>1){ const ents=ix.map(i=>ATT.ents[i]); return {n:'Sélection : '+ents.map(e=>e.n).join(', '),A:attAgg(ents.filter(e=>e.A),'A'),B:attAgg(ents.filter(e=>e.B),'B'),C:attAgg(ents.filter(e=>e.C),'C')}; } attSel=-1; }
   if(attSel<0){ const ents=ATT.ents.filter(e=>!EXCL_TOT.includes(e.n)); return {n:'Total Amicial (y compris siège et Vitry)',A:attAgg(ents,'A'),B:attAgg(ents.filter(e=>e.B),'B'),C:attAgg(ents.filter(e=>e.C),'C')}; }
   if(attSel>=1000){ const z=SA[attSel-1000]&&attSA(attSel-1000); if(z) return z; attSel=-1; return attData(); }
   const e=ATT.ents[attSel]; return {n:e.n,A:e.A,B:e.B,C:e.C||null};
@@ -1549,7 +1560,7 @@ function sigSA(k){ const o={}; SIGY.forEach(([y])=>{ o[y]=sigPart(k,'all',y); })
 /* ---------- SIMULATEUR (onglet Atterrissage) ----------
    Base : atterrissage 2026 en année pleine, ventilé par service autonomie (mêmes clés que le compte de résultat).
    Une agence à la fois, avec ses services autonomie (part aide) et les SSIAD rattachés (part soin). */
-const SIM={open:false,a:-1,lev:{},ss:{}};
+const SIM={open:false,a:-1,as:new Set(),lev:{},ss:{}}; let SIMMS=null;
 const simG=(arr,l)=>{ const i=LI(l); return arr&&i>=0&&arr[i]!=null?arr[i]:0; };
 function simAgs(){ return AG.map((n,a)=>a).filter(a=>!/SSIAD/i.test(AG[a])&&AG[a]!=='Non renseigné'&&attEntIdx(AG[a])>=0&&ATT.ents[attEntIdx(AG[a])].A).sort((x,y)=>AG[x].localeCompare(AG[y])); }
 function simDefAg(){ const L=simAgs(); let a=-1;
@@ -1562,6 +1573,12 @@ function simAideBase(arr){ const LK=lineKeys(); let dep=0; ATT.lines.forEach((x,
     br:simG(arr,'Rémunérations et primes brutes du personnel AAD'),mod:simG(arr,'Modulation'),enc:simG(arr,'Rémunérations du personnel encadrement intermédiare'),soin:simG(arr,'Rémunérations du personnel soin'),
     chA:simG(arr,'AAD Charges de sécurité sociale, prévoyance...'),adm:simG(arr,'Admin Charges de sécurité sociale, prévoyance...'),fisc:simG(arr,'CHARGES FISCALES'),siege:simG(arr,'Frais de siège (charges)'),dep,st:simG(arr,'Sous traitance à caractère médical')};
   b.oth=b.tc-(b.br+b.mod+b.enc+b.soin+b.chA+b.adm+b.fisc+b.siege+b.dep+b.st); b.res=b.tp-b.tc; b.tx=b.hp?b.br/b.hp:0; b.tau=b.br?b.chA/b.br:0; return b; }
+function simModelMulti(list){ // plusieurs agences : unités et SSIAD rattachés concaténés (clés préfixées par l'agence)
+  const units=[], soins=[], seen=new Set(); let ref=-1;
+  list.forEach(a=>{ const M=simModel(a); if(!M) return; ref=Math.max(ref,M.ref);
+    M.units.forEach(u=>units.push({...u,key:'g'+a+'_'+u.key,n:list.length>1&&!u.n.startsWith(AG[a])?AG[a]+' — '+u.n:u.n}));
+    M.soins.forEach(u=>{ if(!seen.has(u.key)){ seen.add(u.key); soins.push(u); } }); });
+  return units.length?{a:list.join(','),as:list,units,soins,ref}:null; }
 function simModel(a){ // unités (services, secteurs hors service) et SSIAD rattachés, avec leurs valeurs actuelles
   const ei=attEntIdx(AG[a]); if(ei<0) return null; const e=ATT.ents[ei]; if(!e.A) return null;
   const K=saShares(a), ks=SA.map((x,k)=>k).filter(k=>SA[k].ag===a).sort((p,q)=>(SA[p].rest-SA[q].rest)||SA[p].n.localeCompare(SA[q].n));
@@ -1628,7 +1645,7 @@ function simRes(M){ const R=simAll(M,SIM.lev,SIM.ss), el=document.getElementById
   const cell=(t,v0,v1,bold)=>{ const d=v1-v0, show=isFinite(d)&&Math.abs(d)>(t==='eh'?0.005:0.5);
     return `<td${bold?' style="font-weight:800"':''}>${fmt(t,v1)}${show?`<span class="${good(t,d)?'up':'down'}" style="display:block;font-size:11px;font-weight:700">${d>0?'+':''}${fmt(t,d)}</span>`:''}</td>`; };
   const cols=R.cols;
-  let h='<table><thead><tr><th>Simulé (écart à l\'actuel)</th>'+cols.map(c=>`<th>${esc(c.n)}<br><span class="hint">${c.h}</span></th>`).join('')+'<th class="gtt">Total agence<br><span class="hint">aide + soin</span></th></tr></thead><tbody>';
+  let h='<table><thead><tr><th>Simulé (écart à l\'actuel)</th>'+cols.map(c=>`<th>${esc(c.n)}<br><span class="hint">${c.h}</span></th>`).join('')+'<th class="gtt">Total'+(M.as&&M.as.length>1?' sélection':' agence')+'<br><span class="hint">aide + soin</span></th></tr></thead><tbody>';
   SIM_ROWS.forEach(([f,l,t,bold])=>{ if((f==='hp'||f==='mph'||f==='mnh')&&!cols.some(c=>c.r0.hp)) return;
     h+=`<tr${bold?' class="hd"':''}><td class="t">${l}</td>`+cols.map(c=>c.h==='soin'&&(f==='hv'||f==='hp'||f==='resh'||f==='mph'||f==='mnh')?'<td>–</td>':cell(t,c.r0[f],c.r1[f],bold)).join('')+cell(t,R.t0[f],R.t1[f],1).replace('<td','<td class="gtt"')+'</tr>'; });
   el.innerHTML=h+'</tbody></table>';
@@ -1637,18 +1654,21 @@ function simRes(M){ const R=simAll(M,SIM.lev,SIM.ss), el=document.getElementById
   const LAB={hv:'Activité',tx:'Taux horaire AAD',pp:'Modulation positive',pn:'Modulation négative',etp:'ETP',dot:'Dotation globale',st:'Sous-traitance',c:'Coût d\'un ETP soin'};
   const eff=[]; [['a',SIM.lev,M.units],['s',SIM.ss,M.soins]].forEach(([g,src,us])=>us.forEach(u=>{ const o=src[u.key]; if(!o) return; Object.keys(o).forEach(f=>{ if(g==='s'&&f==='c'&&o.etp!=null) return; eff.push({l:(g==='a'&&f==='etp'?'ETP administratifs':g==='s'&&f==='etp'?'ETP soin':LAB[f])+' — '+u.n,v:one(g,u.key,f)}); }); }));
   const dT=R.t1.res-R.t0.res, inter=dT-eff.reduce((t,x)=>t+x.v,0);
-  document.getElementById('simK').innerHTML=kpi('Résultat actuel',fE(R.t0.res),'atterrissage 2026, agence + services')+kpi('Résultat simulé',fE(R.t1.res),isFinite(R.t1.resh)?nf2.format(R.t1.resh)+' € par heure vendue':'')+
+  document.getElementById('simK').innerHTML=kpi('Résultat actuel',fE(R.t0.res),'atterrissage 2026, '+(M.as&&M.as.length>1?M.as.length+' entités':'agence')+' + services')+kpi('Résultat simulé',fE(R.t1.res),isFinite(R.t1.resh)?nf2.format(R.t1.resh)+' € par heure vendue':'')+
     kpi('Écart',(dT>0?'+':'')+fE(dT),'',null)+kpi('Produits simulés',fE(R.t1.tp),(R.t1.tp-R.t0.tp>0?'+':'')+fE(R.t1.tp-R.t0.tp)+' vs actuel');
   document.getElementById('simEff').innerHTML=eff.length?'<table><thead><tr><th>Effet sur le résultat de chaque levier (pris isolément)</th><th>€</th></tr></thead><tbody>'+eff.map(x=>`<tr><td class="t">${esc(x.l)}</td><td class="${x.v>=0?'up':'down'}">${x.v>0?'+':''}${fE(x.v)}</td></tr>`).join('')+(Math.abs(inter)>=1?`<tr><td class="t hint">Effets croisés (ex. hausse du taux horaire appliquée aux heures en plus)</td><td>${inter>0?'+':''}${fE(inter)}</td></tr>`:'')+`</tbody><tfoot><tr><td>Écart total</td><td>${dT>0?'+':''}${fE(dT)}</td></tr></tfoot></table>`:'<div class="empty" style="padding:12px">Modifiez un levier pour voir son effet sur le résultat.</div>'; }
 let SIMM=null;
 function rSim(rebuild){ const card=document.getElementById('attSim'); card.style.display=SIM.open?'':'none'; document.getElementById('simBtn').classList.toggle('cta',!SIM.open); if(!SIM.open||!ATT) return;
-  const sel=document.getElementById('simAg'), L=simAgs(); if(SIM.a<0||!L.includes(SIM.a)){ SIM.a=simDefAg(); rebuild=true; }
-  if(sel.options.length!==L.length) sel.innerHTML=L.map(a=>`<option value="${a}">${esc(AG[a])}${SA.some(x=>x.ag===a)?' ●':''}</option>`).join(''); sel.value=SIM.a;
-  if(rebuild||!SIMM||SIMM.a!==SIM.a){ SIMM=simModel(SIM.a); if(!SIMM){ document.getElementById('simLev').innerHTML='<div class="empty">Pas d\'atterrissage pour cette agence.</div>'; return; } simLevInputs(SIMM); }
-  document.getElementById('simN').innerHTML=`Base : <b>atterrissage 2026 en année pleine</b> de ${esc(AG[SIM.a])}${SIMM.units.length>1||SIMM.units[0].key!=='e'?', ventilé par service autonomie (mêmes clés que le compte de résultat détaillé)':''}${SIMM.soins.length?', et SSIAD rattachés ('+SIMM.soins.map(u=>esc(u.n)).join(', ')+')':''}. Les montants déjà réalisés ne sont pas distingués. Modifiez les leviers : le résultat est recalculé aussitôt (rien n'est enregistré).`;
+  const L=simAgs();
+  if(!SIMMS) SIMMS=msel('simAg',()=>simAgs().map(a=>[a,AG[a]+(SA.some(x=>x.ag===a)?' ●':'')]),()=>SIM.as,'Choisir','entité',()=>{ SIM.lev={}; SIM.ss={}; rSim(true); });
+  [...SIM.as].forEach(a=>{ if(!L.includes(a)) SIM.as.delete(a); });
+  if(!SIM.as.size){ const g=[...S.ags].filter(a=>L.includes(a)); (g.length?g:[simDefAg()]).filter(a=>a>=0).forEach(a=>SIM.as.add(a)); rebuild=true; }
+  SIMMS.label();
+  const list=[...SIM.as].sort((x,y)=>AG[x].localeCompare(AG[y])), key=list.join(',');
+  if(rebuild||!SIMM||SIMM.a!==key){ SIMM=simModelMulti(list); if(!SIMM){ document.getElementById('simLev').innerHTML='<div class="empty">Pas d\'atterrissage pour cette sélection.</div>'; document.getElementById('simOut').innerHTML=''; document.getElementById('simK').innerHTML=''; return; } simLevInputs(SIMM); }
+  document.getElementById('simN').innerHTML=`Base : <b>atterrissage 2026 en année pleine</b> de ${list.map(a=>esc(AG[a])).join(', ')}${SIMM.units.some(u=>!/_e$/.test(u.key))?', ventilé par service autonomie (mêmes clés que le compte de résultat détaillé)':''}${SIMM.soins.length?', et SSIAD rattachés ('+SIMM.soins.map(u=>esc(u.n)).join(', ')+')':''}. Plusieurs entités peuvent être cochées : leurs résultats s'additionnent dans la colonne Total. Les montants déjà réalisés ne sont pas distingués. Modifiez les leviers : le résultat est recalculé aussitôt (rien n'est enregistré).`;
   simRes(SIMM); }
 document.getElementById('simBtn').onclick=()=>{ SIM.open=!SIM.open; rSim(true); if(SIM.open) document.getElementById('attSim').scrollIntoView({behavior:'smooth',block:'start'}); };
-document.getElementById('simAg').onchange=e=>{ SIM.a=+e.target.value; SIM.lev={}; SIM.ss={}; rSim(true); };
 document.getElementById('simReset').onclick=()=>{ SIM.lev={}; SIM.ss={}; rSim(true); };
 document.getElementById('simClose').onclick=()=>{ SIM.open=false; rSim(); };
 document.getElementById('simLev').addEventListener('input',e=>{ const t=e.target; if(!t.dataset||!t.dataset.f) return; const src=t.dataset.g==='a'?SIM.lev:SIM.ss, k=t.dataset.k, f=t.dataset.f;
@@ -1660,14 +1680,12 @@ const isPct=l=>/tx productivit|productivité nette|% temps|clé de rép|^modulat
 function rAtt(){
   const info=document.getElementById('attInfo');
   if(!ATT){ info.innerHTML='Données d’atterrissage non disponibles.'; return; }
-  const sel=document.getElementById('attEnt');
   const saOk=SA.map((x,k)=>k).filter(k=>attEntIdx(AG[SA[k].ag])>=0);
-  sel.innerHTML='<option value="-1">Total Amicial (y compris siège et Vitry)</option><optgroup label="Entités">'+ATT.ents.map((e,i)=>`<option value="${i}">${esc(e.n)}</option>`).join('')+'</optgroup>'+(saOk.length?'<optgroup label="Services autonomie (ventilation)">'+saOk.map(k=>`<option value="${1000+k}">${esc(SA[k].n)}</option>`).join('')+'</optgroup>':''); sel.onchange=()=>{attSel=+sel.value;attPin=1;rAtt()};
-  // une agence ou un service autonomie choisi dans le filtre général → entité correspondante
-  if(!attPin){ if(S.sas.size===1&&saOk.includes([...S.sas][0])) attSel=1000+[...S.sas][0]; else if(S.ag>=0){ const i=ATT.ents.findIndex(e=>e.ag===AG[S.ag]); attSel=i; } }
+  // entité = filtre général (Agences, Services autonomie) ; un clic dans le comparatif des entités l'emporte jusqu'au prochain changement de filtre
+  if(!attPin){ const ix=attMultiIdx(); if(S.sas.size===1&&saOk.includes([...S.sas][0])) attSel=1000+[...S.sas][0]; else if(ix.length>1) attSel=-2; else if(ix.length===1) attSel=ix[0]; else attSel=-1; }
   if(attSel>=1000&&!saOk.includes(attSel-1000)) attSel=-1;
-  sel.value=attSel;
-  document.getElementById('attHint').textContent=S.ags.size>1?'Plusieurs agences cochées : choisissez l’entité ici.':'';
+  { const nm=attSel===-1?'Total Amicial (y compris siège et Vitry)':attSel===-2?attMultiIdx().length+' entités (agences cochées)':attSel>=1000?(SA[attSel-1000]||{}).n:ATT.ents[attSel].n;
+    document.getElementById('attHint').innerHTML=`Entité analysée : <b>${esc(nm||'')}</b> — suit le filtre Agences / Services autonomie${attPin?' (choisie dans le comparatif ; changez un filtre pour revenir au filtre général)':''}.`+(S.ags.size&&!attMultiIdx().length?' <i>Aucune entité d’atterrissage pour les agences cochées : total affiché.</i>':''); }
   info.innerHTML=`<b>Atterrissage 2026 :</b> ${esc(ATT.src.A)} · <b>Budget initial 2026 :</b> ${esc(ATT.src.B)}. Le total inclut toutes les entités, siège et Vitry compris. Les frais de siège refacturés aux entités figurent à la fois en produits du siège et en charges des entités : ils gonflent les totaux produits/charges sans modifier le résultat. Vitry n’a pas de budget initial ni de réel 2025 : le total budget et N-1 ne le comprend donc pas. AMICIAL 13 et AMICIAL 84 AIDE regroupent leurs colonnes de budget (résiduel, SAS, Vaison, Pertuis). Les filtres Année, Mois, Secteur, Caisse et Profession ne s’appliquent pas à cet onglet.`;
   const X=attData(), iL=l=>attLine(l), g=(arr,l)=>{const i=iL(l);return arr&&i>=0?arr[i]:null};
   ATTG=attGroup(); document.getElementById('attSer').value=attSer; { const se=document.getElementById('attSer'), sl=document.querySelector('label[for="attSer"]'); se.style.display=sl.style.display=ATTG?'':'none'; }
@@ -1738,7 +1756,7 @@ function rAtt(){
     let h='<table><thead><tr><th>Ligne</th>'+cols.map(c=>`<th class="${c.cls}"${c.sel?' style="box-shadow:inset 0 -3px 0 var(--brand-2)"':''}>${c.th}</th>`).join('')+'</tr></thead><tbody>';
     ATT.lines.forEach((L,i)=>{ if(cols.every(c=>!c.arr||c.arr[i]==null||Math.abs(c.arr[i])<0.005)) return;
       h+=`<tr class="${L[2]?'hd':''}"><td>${esc(L[0])}</td>`+cols.map(c=>`<td class="${c.cls}">${c.na&&i>=indE?'–':fmL(L,i,c.arr?c.arr[i]:null,c.arr?c.arr[iHV]:null)}</td>`).join('')+'</tr>'; });
-    if(!ATTG&&attSel<0&&X.C){ const iR=ATT.lines.length-1; let r=null; for(let i=ATT.lines.length-1;i>=0;i--){ if(/r[ée]sultat/i.test(ATT.lines[i][0])&&X.C[i]!=null){ r=i; break; } }
+    if(!ATTG&&attSel===-1&&X.C){ const iR=ATT.lines.length-1; let r=null; for(let i=ATT.lines.length-1;i>=0;i--){ if(/r[ée]sultat/i.test(ATT.lines[i][0])&&X.C[i]!=null){ r=i; break; } }
       if(r!=null){ const rc=X.C[r], ho=RES_COMPTA.A25-rc-RES_SORTIES.A25, cell=(c,v)=>`<td class="${c.cls}">${c.th.startsWith('Réel 2025')?fN(v):'–'}</td>`;
         h+=`<tr class="sub"><td>± Résultat des agences sorties du périmètre (59, 64 CSI, 76, 78, 80, 95)</td>`+cols.map(c=>cell(c,RES_SORTIES.A25)).join('')+'</tr>';
         h+=`<tr class="sub"><td>± Résultat hors exploitation et ajustements de clôture (comptes définitifs)</td>`+cols.map(c=>cell(c,ho)).join('')+'</tr>'+`<tr class="hd"><td>Résultat comptable définitif</td>`+cols.map(c=>cell(c,RES_COMPTA.A25)).join('')+'</tr>';
@@ -1764,7 +1782,7 @@ const SIGD=D.sig||null, SIGY=[['A24','2024'],['A25','2025'],['A26','Atterr. 2026
 function sigData(){
   if(!SIGD) return null;
   if(attSel>=1000) return sigSA(attSel-1000);
-  const ents=attSel>=0?[SIGD.ents[attSel]]:SIGD.ents.filter(e=>!/SSIAD|MAND/.test(e.n)), o={};
+  const ents=attSel===-2?attMultiIdx().map(i=>SIGD.ents[i]).filter(Boolean):attSel>=0?[SIGD.ents[attSel]]:SIGD.ents.filter(e=>!/SSIAD|MAND/.test(e.n)), o={};
   SIGY.forEach(([y])=>{ const arr=ents.map(e=>e.y[y]).filter(Boolean); if(!arr.length){o[y]=null;return;} const s={}; arr.forEach(a=>{for(const k in a) s[k]=(s[k]||0)+(a[k]||0)}); o[y]=s; });
   return o;
 }
@@ -1774,7 +1792,7 @@ function sigLines(z){ if(!z) return null;
 function rSig(){
   const el=document.getElementById('tSig'); if(!SIGD){el.innerHTML='';return;}
   const z=sigData(), L={}; SIGY.forEach(([y])=>L[y]=sigLines(z[y]));
-  const n=attSel>=1000?SA[attSel-1000].n+' (ventilation)':attSel>=0?SIGD.ents[attSel].n:'Total aide à domicile, siège et Vitry inclus (hors SSIAD et mandataire)';
+  const n=attSel===-2?'Sélection de '+attMultiIdx().length+' entités':attSel>=1000?SA[attSel-1000].n+' (ventilation)':attSel>=0?SIGD.ents[attSel].n:'Total aide à domicile, siège et Vitry inclus (hors SSIAD et mandataire)';
   document.getElementById('sigT').textContent='Soldes intermédiaires de gestion — '+n;
   const recBig=SIGY.some(([y])=>L[y]&&Math.abs(L[y].rec)>Math.max(5000,Math.abs(L[y].ca)*0.01));
   document.getElementById('sigN').innerHTML=`Les dépenses liées aux intervenants à domicile (salaires et primes, modulation, charges sociales AAD, déplacements) sont traitées comme un coût direct de la prestation : elles sont déduites dès la <b>marge commerciale</b>. Les <b>subventions d'exploitation</b> sont intégrées au chiffre d'affaires. Sources : 2025 = BALANCE BUDGET 2025 (onglet « suivi budget 2025 », réel 2025) ; 2024 = Tableau Bord 2024 (onglet « Atterrissage 2024 », le fichier BALANCE BUDGET 2024 étant protégé) ; 2026 = BALANCE BUDGET 2026 (atterrissage) et SYNTHESE (budget initial). Le total inclut le siège et Vitry mais exclut SSIAD et mandataire (dotations de soins sans lien avec l'heure vendue) ; leurs résultats sont ajoutés sous le résultat net pour retrouver le résultat toutes entités du compte de résultat détaillé ; Vitry n'a pas de données 2024 et 2025. Le tableau de bord ne couvre que l'exploitation : en 2024 et 2025, les lignes « agences sorties du périmètre » (59, 64 CSI, 76, 78, 80, 95, non reprises dans le périmètre constant) et « hors exploitation et ajustements de clôture » font le lien avec le résultat comptable définitif des états financiers (tableau des fonds associatifs : 2024 −711 797 € ; 2025 −846 021 €, comptes arrêtés). Il ne reprend en 2024 et 2025 que les agences encore présentes en 2026 (périmètre constant).${recBig?' <b>À vérifier :</b> dans le fichier 2024, le résultat affiché ne correspond pas exactement à la somme des postes (onglet alimenté par liaisons) ; l\'écart apparaît sur la ligne « Écart non ventilé ».':''}`;
@@ -1795,7 +1813,7 @@ function rSig(){
     const d=ph('A26')-ph('A25'), good=['aad','cons','fisc','pers','acg','dot'].includes(k)?d<=0:d>=0;
     h+=`<td class="sep">${fP(dv(v('A26'),L.A26?L.A26.ca:NaN))}</td>`+ys.map(([y,l])=>`<td${l==='2024'?' class="sep"':''}>${Math.abs(ph(y))<0.005?'0,00':fR(ph(y))}</td>`).join('')+`<td class="sep ${isFinite(d)&&Math.abs(d)>0.005?(good?'up':'down'):''}">${isFinite(d)?(d>=0?'+':'')+nf2.format(d)+' €':'–'}</td></tr>`;
   });
-  if(attSel<0){ // rapprochement avec le compte de résultat détaillé (toutes entités)
+  if(attSel===-1){ // rapprochement avec le compte de résultat détaillé (toutes entités)
     const part=re=>{ const o={}; ys.forEach(([y])=>{ let t=0, any=false; SIGD.ents.filter(e=>re.test(e.n)).forEach(e=>{ const l=sigLines(e.y[y]); if(l){ t+=l.rn; any=true; } }); o[y]=any?t:0; }); return o; };
     const ss=part(/SSIAD/), md=part(/MAND/), blank='<td class="sep"></td>'+ys.map(([,l])=>`<td${l==='2024'?' class="sep"':''}></td>`).join('')+'<td class="sep"></td>';
     const row=(lab,f,cls)=>`<tr class="${cls}"><td>${lab}</td>`+ys.map(([y])=>`<td>${fN(f(y))}</td>`).join('')+blank+'</tr>';
