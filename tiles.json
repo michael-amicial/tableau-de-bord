@@ -34,6 +34,15 @@
       "cat": "Tableaux de bord",
       "icon": "🧭",
       "color": "#3e5a7f",
+      "visible": false
+    },
+    {
+      "title": "Suivi Flotte et cartes carburants",
+      "url": "https://michael-amicial.github.io/tableau-de-bord/Flotte%20&%20cartes%20carburant%20%E2%80%94%20Amicial.html",
+      "desc": "Tableau de suivi de la flotte et des consommations",
+      "cat": "Tableaux de bord",
+      "icon": "🚗",
+      "color": "#b3a77f",
       "visible": true
     },
     {
@@ -61,15 +70,6 @@
       "cat": "Présentations",
       "icon": "📽️",
       "color": "#8fb8bf",
-      "visible": false
-    },
-    {
-      "title": "Tableau de bord Amicial TEST",
-      "url": "https://claude.ai/artifact/TWygea4gVdVLbWYazKJLpE",
-      "desc": "Version de test du tableau de bord.",
-      "cat": "Tableaux de bord",
-      "icon": "🧪",
-      "color": "#b3a77f",
       "visible": false
     }
   ]
