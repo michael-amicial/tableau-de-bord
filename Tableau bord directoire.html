@@ -297,6 +297,19 @@ details.acc{border:none;border-radius:var(--r-sm);box-shadow:var(--sh)}
 .stit{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:18px;font-weight:800;color:var(--brand)}
 .stit::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--mandarine),transparent);border-radius:2px}
 .grid2.g1{grid-template-columns:1fr}
+.kpis .kpi.kpi-res{--c:#2f4560;background:linear-gradient(135deg,#fde3cf,#f8c7a3);box-shadow:0 6px 20px rgba(242,149,89,.35)}
+.kpis .kpi.kpi-res::after{background:rgba(255,255,255,.35)}
+.kpis .kpi.kpi-res::before{content:"";position:absolute;right:-18px;bottom:-14px;width:170px;height:170px;pointer-events:none;z-index:0;opacity:.16;transform:rotate(-8deg);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4561f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z'/%3E%3Cpath d='M2 9v1c0 1.1.9 2 2 2h1'/%3E%3Cpath d='M16 11h.01'/%3E%3C/svg%3E")}
+.kpis .kpi.kpi-res>*{position:relative;z-index:1}
+:root[data-theme="dark"] .kpis .kpi.kpi-res::before{opacity:.22;filter:brightness(2.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kpis .kpi.kpi-res::before{opacity:.22;filter:brightness(2.2)}}
+.kpis .kpi.kpi-res .kic{background:#fff;color:#c7642a}
+.kpis .kpi.kpi-res .kic .ico{width:21px;height:21px}
+.kpis .kpi.kpi-res .l,.kpis .kpi.kpi-res .r{color:#3a2a1e}
+:root[data-theme="dark"] .kpis .kpi.kpi-res{background:linear-gradient(135deg,#5a3a24,#7a4a2a)}
+:root[data-theme="dark"] .kpis .kpi.kpi-res .l,:root[data-theme="dark"] .kpis .kpi.kpi-res .r{color:#f6e6da}
+:root[data-theme="dark"] .kpis .kpi.kpi-res .v{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kpis .kpi.kpi-res{background:linear-gradient(135deg,#5a3a24,#7a4a2a)}:root:not([data-theme="light"]) .kpis .kpi.kpi-res .l,:root:not([data-theme="light"]) .kpis .kpi.kpi-res .r{color:#f6e6da}:root:not([data-theme="light"]) .kpis .kpi.kpi-res .v{color:#fff}}
 #mhtK{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
 .kpi .d+.d{margin-left:6px;margin-top:4px}
 .kpi .pc{font-weight:700}
@@ -462,7 +475,7 @@ function rSyn(){
   const PC='<span class="pc">2025 à périmètre constant</span>',YC=t=>FILT()?'':`<div class="r yc">Y compris agences cédées · ${t}</div>`;
   document.getElementById('synK').innerHTML=
     kpi('Produits 2026 (atterrissage)',F.M(ca.a2026),`Budget ${F.M(ca.b2026)} · ${PC} : ${F.M(ca.a2025)}</div>`+YC(`2025 : ${F.M(ca.a2025+CEDEES25.prod)} (dont agences cédées ${F.M(CEDEES25.prod)})`)+'<div style="display:none">',dl(ca.ecart_budget,'kd',1,'vs budget'))+
-    kpi('Résultat net 2026 (atterrissage)',F.k(rn.a2026),`Budget ${F.k(rn.b2026)} · ${PC} : ${F.k(rn.a2025)}</div>`+YC(`2025 : ${F.k(rn.a2025+COMPTA.a2025.sort)} (exploitation) · résultat comptable définitif : ${F.k(COMPTA.a2025.res)} (2024 : ${F.k(COMPTA.a2024.res)})`)+'<div style="display:none">',dl(rn.ecart_budget,'kd',1,'vs budget')+(FILT()?dl(rn.evol_2025,'kd',1,'vs 2025'):dl(rn.a2026-COMPTA.a2025.res,'kd',1,'vs 2025 comptable')))+
+    kpi('Résultat net 2026 (atterrissage)',F.k(rn.a2026),`Budget ${F.k(rn.b2026)} · ${PC} : ${F.k(rn.a2025)}</div>`+YC(`2025 : ${F.k(rn.a2025+COMPTA.a2025.sort)} (exploitation) · résultat comptable définitif : ${F.k(COMPTA.a2025.res)} (2024 : ${F.k(COMPTA.a2024.res)})`)+'<div style="display:none">',dl(rn.ecart_budget,'kd',1,'vs budget')+(FILT()?dl(rn.evol_2025,'kd',1,'vs 2025'):dl(rn.a2026-COMPTA.a2025.res,'kd',1,'vs 2025 comptable'))).replace('<div class="kpi">','<div class="kpi kpi-res">')+
     (()=>{const I=trInfo(),l=I.last;return kpi('Trésorerie association · fin '+mL(l.mois),F.M(l.dep),`Comptes de dépôt · ${nf1.format(l.dep/I.seuil)} mois de décaissements · placements compris ${F.M(l.tot)} · prévision fin ${+l.mois.slice(0,4)+1} : ${F.M(I.g((+l.mois.slice(0,4)+1)+'-12').dep)}`,dl(l.dep-I.seuil,'Md',1,'vs seuil de vigilance'));})()+
     (ok(hv.y2026)?kpi('Heures vendues aide · janv.–nov.',F.h(hv.y2026),`${PC} : ${F.h(hv.y2025)} · objectif ${F.h(hv.budget2026)}</div>`+YC(`2025 : ${F.h(hv.y2025_yc)}`)+'<div style="display:none">',dl(hv.evol_2025,'rel',1,'vs 2025')+dl(hv.ecart_budget,'rel',1,'vs objectif'))+
     kpi('Prix de vente moyen · janv.–nov.',F.eur(pr.y2026),`${PC} : ${F.eur(pr.y2025)} · objectif ${F.eur(pr.budget2026)}</div>`+YC(`2025 : ${F.eur(pr.y2025_yc)}`)+'<div style="display:none">',dl(pr.ecart_budget,'eurd',1,'vs objectif'))+
@@ -908,6 +921,7 @@ const h0=location.hash.slice(1);setTab(['syn','comp','sig','tre','met'].includes
    gauge:'<path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
    receipt:'<path d="M4 2v20l3-2 3 2 2-1.5L14 22l3-2 3 2V2l-3 2-3-2-2 1.5L10 2 7 4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
    wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+   piggy:'<path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/>',
    coins:'<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4"/>',
    up:'<circle cx="12" cy="12" r="9"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/>',
    down:'<circle cx="12" cy="12" r="9"/><path d="m8 12 4 4 4-4"/><path d="M12 8v8"/>',
@@ -948,7 +962,7 @@ const h0=location.hash.slice(1);setTab(['syn','comp','sig','tre','met'].includes
   if(el) el.textContent=(hr<5||hr>=18?'Bonsoir':'Bonjour')+' et bienvenue';
 
   /* Icônes des tuiles selon le libellé */
-  var IC=[[/trésorerie/i,'wallet'],[/salariés|rémunérés/i,'users'],[/marge|résultat|solde/i,'trend'],[/objectif|réalis/i,'target'],[/vendu|activit/i,'clock'],[/prix/i,'tag'],[/productiv/i,'gauge'],
+  var IC=[[/résultat net 2026/i,'piggy'],[/trésorerie/i,'wallet'],[/salariés|rémunérés/i,'users'],[/marge|résultat|solde/i,'trend'],[/objectif|réalis/i,'target'],[/vendu|activit/i,'clock'],[/prix/i,'tag'],[/productiv/i,'gauge'],
     [/taux horaire|coût horaire|cout horaire/i,'coins'],[/chiffre|\bCA\b/i,'euro'],[/brut|masse|charg/i,'wallet'],[/pay/i,'receipt'],[/modulation \+|positi/i,'up'],[/modulation −|modulation -|négati/i,'down'],
     [/excéd/i,'plus'],[/perdu/i,'hourglass'],[/trajet/i,'car'],[/place|occup/i,'bed'],[/dotation|produit/i,'bank'],[/caisse|financ/i,'bank']];
   function icon(l){ for(var i=0;i<IC.length;i++) if(IC[i][0].test(l)) return IC[i][1]; return 'spark'; }
